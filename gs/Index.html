@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScheduleSync</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMDAwMDgwIi8+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiBmaWxsPSIjYzBjMGMwIiByeD0iMCIvPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIyOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMDAwMDgwIi8+CiAgPHJlY3QgeD0iNiIgeT0iMCIgd2lkdGg9IjQiIGhlaWdodD0iNiIgZmlsbD0iIzgwODA4MCIvPgogIDxyZWN0IHg9IjIyIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI2IiBmaWxsPSIjODA4MDgwIi8+CiAgPHJlY3QgeD0iNCIgIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTgiIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjEzIiB3aWR0aD0iNCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iNCIgIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMTgiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjIxIiB3aWR0aD0iNCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+Cjwvc3ZnPg==">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMDAwMDgwIi8+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiBmaWxsPSIjYzBjMGMwIiByeD0iMCIvPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIyOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMDAwMDgwIi8+CiAgPHJlY3QgeD0iNiIgeT0iMCIgd2lkdGg9IjQiIGhlaWdodD0iNiIgZmlsbD0iIzgwODA4MCIvPgogIDxyZWN0IHg9IjIyIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI2IiBmaWxsPSIjODA4MDgwIi8+CiAgPHJlY3QgeD0iNCIgIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTgiIHk9IjEzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjEzIiB3aWR0aD0iNCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iNCIgIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMTgiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDBlZTg4Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjIxIiB3aWR0aD0iNCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA4MDgwIi8+Cjwvc3ZnPg==">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       WIN95 DESIGN SYSTEM
+       ============================================================ */
+    :root {
+      --grey:    #c0c0c0;
+      --dark:    #808080;
+      --darker:  #404040;
+      --white:   #ffffff;
+      --black:   #000000;
+      --navy:    #000080;
+      --teal:    #008080;
+      --green:   #00ee88;
+      --amber:   #ffff00;
+      --red-bg:  #ffe0e0;
+      --ok-bg:   #e0ffe0;
+
+      --raised: 2px 2px 0 #fff, -2px -2px 0 #808080,
+                inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+      --sunken: inset 2px 2px 0 #808080, inset -2px -2px 0 #fff;
+      --input:  inset 2px 2px 0 #404040, inset -2px -2px 0 #fff,
+                inset 3px 3px 0 #808080;
+
+      --cell-w: 48px;
+      --cell-h: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 13px;
+      background: var(--teal);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       TASKBAR
+       ============================================================ */
+    .taskbar {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 32px;
+      background: var(--grey);
+      box-shadow: var(--raised);
+      display: flex; align-items: center; padding: 0 4px; gap: 4px;
+      z-index: 200;
+    }
+    .start-btn {
+      box-shadow: var(--raised);
+      padding: 2px 10px;
+      font-family: 'VT323', monospace; font-size: 16px; font-weight: bold;
+      cursor: default; background: var(--grey); border: none;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .start-btn:active { box-shadow: var(--sunken); }
+    .taskbar-app {
+      box-shadow: var(--sunken);
+      padding: 2px 10px; font-size: 12px; height: 22px;
+      display: flex; align-items: center;
+    }
+    .taskbar-clock {
+      margin-left: auto;
+      box-shadow: var(--sunken);
+      padding: 2px 10px; font-size: 12px;
+    }
+
+    /* ============================================================
+       DESKTOP
+       ============================================================ */
+    .desktop {
+      min-height: calc(100vh - 32px);
+      padding: 14px 10px 48px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* ============================================================
+       WINDOW CHROME
+       ============================================================ */
+    .win {
+      background: var(--grey);
+      box-shadow: var(--raised);
+      width: 100%; max-width: 760px;
+      margin-bottom: 14px;
+    }
+    .win-title {
+      background: var(--navy); color: var(--white);
+      padding: 3px 6px;
+      font-family: 'VT323', monospace; font-size: 17px;
+      display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .win-title-left { display: flex; align-items: center; gap: 6px; }
+    .win-controls   { display: flex; gap: 2px; }
+    .win-ctrl {
+      width: 16px; height: 14px;
+      background: var(--grey); box-shadow: var(--raised);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-family: 'Courier New', monospace;
+      color: var(--black); cursor: default; line-height: 1;
+    }
+    .win-menubar {
+      border-bottom: 1px solid var(--dark);
+      padding: 2px 4px; display: flex; gap: 0;
+    }
+    .win-menu {
+      padding: 2px 8px; font-size: 12px; cursor: default;
+    }
+    .win-menu:hover { background: var(--navy); color: var(--white); }
+    .win-body { padding: 12px; }
+
+    /* ============================================================
+       PIXEL ART: inline SVG icons
+       ============================================================ */
+    /* calendar 16x16 */
+    .ico { display: inline-block; vertical-align: middle; image-rendering: pixelated; }
+
+    /* ============================================================
+       VIEWS
+       ============================================================ */
+    .view     { display: none; width: 100%; flex-direction: column; align-items: center; }
+    .view.on  { display: flex; }
+
+    /* ============================================================
+       TOP BAR
+       ============================================================ */
+    .top-bar {
+      width: 100%; max-width: 760px;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    #backBtn { display: none; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero { text-align: center; padding: 20px 0 14px; }
+    .hero h1 {
+      font-family: 'VT323', monospace;
+      font-size: clamp(36px, 10vw, 64px);
+      line-height: 1; letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .hero p { font-size: 12px; color: var(--darker); max-width: 360px; margin: 0 auto; }
+
+    /* ============================================================
+       FORMS
+       ============================================================ */
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; }
+    .hint  { font-size: 11px; color: var(--dark); margin-top: 2px; }
+
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    @media (max-width: 500px) { .fgrid { grid-template-columns: 1fr; } }
+
+    .win-input {
+      background: var(--white); border: none;
+      box-shadow: var(--input);
+      padding: 3px 6px;
+      font-family: 'Courier Prime', 'Courier New', monospace; font-size: 13px;
+      color: var(--black); width: 100%;
+    }
+    .win-input:focus { outline: 1px dotted var(--black); outline-offset: -2px; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      background: var(--grey); box-shadow: var(--raised); border: none;
+      padding: 5px 18px; min-width: 80px;
+      font-family: 'Courier Prime', 'Courier New', monospace; font-size: 13px;
+      cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 5px;
+    }
+    .btn:active { box-shadow: var(--sunken); transform: translate(1px,1px); }
+    .btn:focus  { outline: 1px dotted var(--black); outline-offset: -4px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+    /* ============================================================
+       MESSAGES
+       ============================================================ */
+    .msg { box-shadow: var(--sunken); padding: 5px 10px; font-size: 12px;
+           margin: 8px 0; display: none; background: var(--white); }
+    .msg.on  { display: block; }
+    .msg.ok  { background: var(--ok-bg); }
+    .msg.err { background: var(--red-bg); }
+
+    /* ============================================================
+       LIST BOX
+       ============================================================ */
+    .listbox { box-shadow: var(--input); background: var(--white); min-height: 60px; }
+    .litem {
+      padding: 4px 8px; border-bottom: 1px solid #ddd;
+      display: flex; align-items: center; gap: 10px; cursor: default;
+    }
+    .litem:hover { background: var(--navy); color: var(--white); }
+    .litem:hover .lmeta { color: #aaaaff; }
+    .litem:hover .btn   { color: var(--black); }
+    .lname { font-weight: 700; font-size: 13px; }
+    .lmeta { font-size: 11px; color: var(--dark); margin-top: 1px; }
+    .lact  { margin-left: auto; flex-shrink: 0; }
+
+    /* ============================================================
+       HEATMAP TABLE
+       ============================================================ */
+    .grid-scroll { overflow-x: auto; overflow-y: visible; padding-bottom: 4px; }
+
+    table.sg {
+      border-collapse: collapse;
+      user-select: none; -webkit-user-select: none;
+    }
+    table.sg th {
+      font-family: 'VT323', monospace; font-size: 15px;
+      padding: 0 4px 6px; text-align: center; white-space: nowrap;
+      background: var(--grey); position: sticky; top: 0; z-index: 10;
+    }
+    table.sg td.tc {
+      font-family: 'Courier Prime', monospace; font-size: 10px;
+      text-align: right; padding-right: 6px; white-space: nowrap;
+      min-width: 64px; color: var(--darker); cursor: default;
+    }
+    table.sg td.cell {
+      width: var(--cell-w); height: var(--cell-h);
+      cursor: crosshair; position: relative;
+    }
+    .overlay {
+      position: absolute; inset: 1px;
+      background: rgba(0,0,200,0.6);
+      opacity: 0; pointer-events: none;
+    }
+    td.cell.u-on .overlay { opacity: 1; }
+
+    /* ============================================================
+       LEGEND
+       ============================================================ */
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 11px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 16px; height: 12px; box-shadow: var(--sunken); flex-shrink: 0; }
+
+    /* ============================================================
+       STATUS PANEL (best windows)
+       ============================================================ */
+    .status-panel {
+      box-shadow: var(--sunken); background: var(--white);
+      padding: 5px 10px; font-family: 'VT323', monospace; font-size: 15px;
+      letter-spacing: .02em; margin-bottom: 10px; display: none;
+    }
+    .status-panel.on { display: block; }
+
+    /* ============================================================
+       INFO BAR
+       ============================================================ */
+    .info-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .ititle   { font-family: 'VT323', monospace; font-size: 22px; margin-right: 4px; }
+    .ichip    { box-shadow: var(--sunken); padding: 2px 8px; font-size: 11px; background: var(--white); }
+
+    /* ============================================================
+       USER TAGS
+       ============================================================ */
+    .user-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .utag { box-shadow: var(--raised); padding: 2px 8px; font-size: 11px; cursor: default; }
+
+    /* ============================================================
+       MISC
+       ============================================================ */
+    .sep { border: none; border-top: 1px solid var(--dark); border-bottom: 1px solid var(--white); margin: 10px 0; }
+    .loading { padding: 20px; text-align: center; font-family: 'VT323', monospace; font-size: 18px; color: var(--dark); }
+    .save-bar { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+    .admin-lnk { text-align: center; margin-top: 14px; }
+    .admin-lnk button {
+      background: none; border: none; font-family: 'Courier Prime', monospace;
+      font-size: 11px; color: var(--darker); cursor: pointer; text-decoration: underline;
+    }
+    .admin-lnk button:hover { color: var(--black); }
+
+    @media (max-width: 480px) {
+      .win-body { padding: 8px; }
+      :root { --cell-w: 36px; --cell-h: 18px; }
+    }
+
+    /* ============================================================
+       ABOUT MODAL  (Win95 dialog box)
+       ============================================================ */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,0.35);
+      align-items: flex-start; justify-content: center;
+      padding: 24px 10px 40px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.on { display: flex; }
+
+    .modal {
+      background: var(--grey); box-shadow: var(--raised);
+      width: 100%; max-width: 420px;
+      flex-shrink: 0;
+    }
+    .modal-title {
+      background: var(--navy); color: var(--white);
+      padding: 3px 6px; font-family: 'VT323', monospace; font-size: 17px;
+      display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .modal-body { padding: 12px 10px 10px; }
+
+    .about-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--dark);
+      flex-wrap: wrap;
+    }
+    .about-banner-text h2 { font-family: 'VT323', monospace; font-size: 24px; line-height: 1; }
+    .about-banner-text p  { font-size: 11px; color: var(--darker); margin-top: 2px; }
+
+    .about-sec  { font-size: 12px; line-height: 1.6; margin-bottom: 10px; word-break: break-word; }
+
+    .about-credits {
+      box-shadow: var(--sunken); background: var(--white);
+      padding: 8px 10px; font-size: 12px; line-height: 1.75; margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .credit-name { font-family: 'VT323', monospace; font-size: 20px; display: block; margin-bottom: 2px; }
+
+    .marquee-wrap {
+      overflow: hidden; box-shadow: var(--sunken);
+      background: var(--black); height: 20px; margin-bottom: 10px;
+    }
+    .marquee-inner {
+      display: inline-block; white-space: nowrap;
+      color: #00ee88; font-family: 'VT323', monospace; font-size: 15px;
+      animation: mq 22s linear infinite; padding-left: 100%;
+    }
+    @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+    @media (max-width: 480px) {
+      .modal-backdrop { padding: 10px 6px 36px; align-items: flex-start; }
+      .about-banner svg { width: 36px; height: 36px; }
+      .about-banner-text h2 { font-size: 20px; }
+      .modal-body { padding: 10px 8px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     INLINE PIXEL ART SVG DEFS
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 16 16">
+      <rect x="1" y="3" width="14" height="12" fill="#c0c0c0" stroke="#000"/>
+      <rect x="1" y="3" width="14" height="4" fill="#000080"/>
+      <rect x="4" y="1" width="2" height="4" fill="#808080" stroke="#000"/>
+      <rect x="10" y="1" width="2" height="4" fill="#808080" stroke="#000"/>
+      <rect x="3" y="9" width="2" height="2" fill="#000080"/>
+      <rect x="7" y="9" width="2" height="2" fill="#000080"/>
+      <rect x="11" y="9" width="2" height="2" fill="#000080"/>
+      <rect x="3" y="12" width="2" height="2" fill="#000"/>
+      <rect x="7" y="12" width="2" height="2" fill="#000"/>
+    </symbol>
+    <symbol id="i-clk" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6" fill="#c0c0c0" stroke="#000"/>
+      <rect x="7" y="4" width="1" height="4" fill="#000"/>
+      <rect x="8" y="7" width="3" height="1" fill="#000"/>
+      <circle cx="8" cy="8" r="1" fill="#000"/>
+    </symbol>
+    <symbol id="i-usr" viewBox="0 0 16 16">
+      <circle cx="8" cy="5" r="3" fill="#000"/>
+      <path d="M3 15 Q3 10 8 10 Q13 10 13 15Z" fill="#000"/>
+    </symbol>
+    <!-- 8x8 pixel art grid decoration -->
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="0"  y="0"  width="6" height="6" fill="#008080"/>
+      <rect x="8"  y="0"  width="6" height="6" fill="#008080"/>
+      <rect x="16" y="0"  width="6" height="6" fill="#008080"/>
+      <rect x="0"  y="8"  width="6" height="6" fill="#008080"/>
+      <rect x="8"  y="8"  width="6" height="6" fill="#00ee88"/>
+      <rect x="16" y="8"  width="6" height="6" fill="#008080"/>
+      <rect x="0"  y="16" width="6" height="6" fill="#008080"/>
+      <rect x="8"  y="16" width="6" height="6" fill="#00ee88"/>
+      <rect x="16" y="16" width="6" height="6" fill="#00ee88"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
+     TASKBAR
+     ============================================================ -->
+<div class="taskbar">
+  <button class="start-btn">
+    <svg class="ico" width="16" height="16"><use href="#i-cal"/></svg>
+    Start
+  </button>
+  <div class="taskbar-app" id="taskbarApp">ScheduleSync</div>
+  <div class="taskbar-clock" id="clock"></div>
+</div>
+
+<!-- ============================================================
+     DESKTOP
+     ============================================================ -->
+<div class="desktop">
+
+  <div class="top-bar">
+    <button class="btn" id="backBtn" onclick="goBack()">Back</button>
+    <span id="crumb" style="font-size:11px;color:#003030"></span>
+  </div>
+
+  <!-- ===========================================================
+       HOME
+       =========================================================== -->
+  <div class="view on" id="view-home">
+    <div class="win" style="max-width:420px">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-cal"/></svg>
+          ScheduleSync
+        </div>
+        <div class="win-controls">
+          <div class="win-ctrl">_</div><div class="win-ctrl">[]</div><div class="win-ctrl">X</div>
+        </div>
+      </div>
+      <div class="win-menubar">
+        <span class="win-menu" onclick="window.open('https://github.com/muugumuugu/schedulesyncmatrix','_blank')">File</span>
+        <span class="win-menu" onclick="openAbout()">Help</span>
+      </div>
+      <div class="win-body">
+        <div class="hero">
+          <svg class="ico" width="48" height="48" style="margin-bottom:8px"><use href="#i-grid"/></svg>
+          <h1>SCHEDULE<br>SYNC</h1>
+          <p>Find the time that works for everyone.<br>No accounts. No friction.</p>
+        </div>
+        <hr class="sep">
+        <div class="field">
+          <label>Schedule Name</label>
+          <input type="text" class="win-input" id="joinScheduleName" placeholder="e.g. Team Standup">
+        </div>
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" class="win-input" id="joinUserName" placeholder="e.g. Alice"
+            onkeydown="if(event.key==='Enter')joinSchedule()">
+        </div>
+        <div class="msg" id="joinMsg"></div>
+        <div class="btn-row">
+          <button class="btn" onclick="joinSchedule()">Open My Grid</button>
+        </div>
+        <div class="admin-lnk">
+          <button onclick="showView('adminLogin')">Administrator Access</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================================
+       ADMIN LOGIN
+       =========================================================== -->
+  <div class="view" id="view-adminLogin">
+    <div class="win" style="max-width:320px">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-usr"/></svg>
+          Administrator Login
+        </div>
+        <div class="win-controls"><div class="win-ctrl">X</div></div>
+      </div>
+      <div class="win-body">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" class="win-input" value="admin" readonly style="color:#808080">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" class="win-input" id="adminPass"
+            onkeydown="if(event.key==='Enter')doAdminLogin()">
+        </div>
+        <div class="msg" id="loginMsg"></div>
+        <div class="btn-row">
+          <button class="btn" onclick="doAdminLogin()">OK</button>
+          <button class="btn" onclick="goBack()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================================
+       ADMIN DASHBOARD
+       =========================================================== -->
+  <div class="view" id="view-adminDashboard">
+    <div class="win">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-cal"/></svg>
+          New Schedule
+        </div>
+        <div class="win-controls">
+          <div class="win-ctrl">_</div><div class="win-ctrl">[]</div><div class="win-ctrl">X</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="fgrid">
+          <div class="field" style="grid-column:span 2">
+            <label>Schedule Name</label>
+            <input type="text" class="win-input" id="newName" placeholder="e.g. Weekly Design Review">
+          </div>
+          <div class="field">
+            <label>Slot Interval (minutes)</label>
+            <input type="number" class="win-input" id="newInterval" placeholder="15" min="5" max="120">
+            <span class="hint">Granularity of each time block</span>
+          </div>
+          <div class="field">
+            <label>Meeting Duration (minutes)</label>
+            <input type="number" class="win-input" id="newDuration" placeholder="60">
+            <span class="hint">Length of the meeting to schedule</span>
+          </div>
+          <div class="field">
+            <label>Day Start (mins from midnight)</label>
+            <input type="number" class="win-input" id="newStart" placeholder="480" min="0" max="1380">
+            <span class="hint">480 = 8:00 AM  |  540 = 9:00 AM</span>
+          </div>
+          <div class="field">
+            <label>Day End (mins from midnight)</label>
+            <input type="number" class="win-input" id="newEnd" placeholder="1080" min="60" max="1440">
+            <span class="hint">1020 = 5:00 PM  |  1080 = 6:00 PM</span>
+          </div>
+        </div>
+        <div class="msg" id="createMsg"></div>
+        <div class="btn-row">
+          <button class="btn" onclick="createSchedule()">Create Schedule</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-cal"/></svg>
+          All Schedules
+        </div>
+        <div class="win-controls">
+          <div class="win-ctrl">_</div><div class="win-ctrl">[]</div><div class="win-ctrl">X</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="listbox" id="scheduleList">
+          <div class="loading">Loading...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================================
+       ADMIN MATRIX
+       =========================================================== -->
+  <div class="view" id="view-adminMatrix">
+    <div class="win">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-clk"/></svg>
+          <span id="matrixTitle">Matrix</span>
+        </div>
+        <div class="win-controls">
+          <div class="win-ctrl">_</div><div class="win-ctrl">[]</div><div class="win-ctrl">X</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="info-bar" id="matrixInfoBar"></div>
+        <div class="status-panel" id="bestBanner"></div>
+        <div class="legend">
+          <div class="legend-item"><div class="swatch" style="background:#0a1a0a"></div>0%</div>
+          <div class="legend-item"><div class="swatch" style="background:#0a5a30"></div>~25%</div>
+          <div class="legend-item"><div class="swatch" style="background:#00aa60"></div>~75%</div>
+          <div class="legend-item"><div class="swatch" style="background:#00ee88"></div>100%</div>
+          <div class="legend-item">
+            <div class="swatch" style="background:transparent;border:2px solid #ffff00;box-shadow:none"></div>
+            Best window
+          </div>
+        </div>
+        <div class="grid-scroll" id="adminGrid">
+          <div class="loading">Loading...</div>
+        </div>
+        <hr class="sep">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px">Respondents</div>
+        <div id="respondentList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================================
+       USER GRID
+       =========================================================== -->
+  <div class="view" id="view-userGrid">
+    <div class="win">
+      <div class="win-title">
+        <div class="win-title-left">
+          <svg class="ico" width="14" height="14"><use href="#i-clk"/></svg>
+          <span id="userGridTitle">My Availability</span>
+        </div>
+        <div class="win-controls">
+          <div class="win-ctrl">_</div><div class="win-ctrl">[]</div><div class="win-ctrl">X</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="info-bar" id="userInfoBar"></div>
+        <div class="status-panel" id="userBestBanner"></div>
+        <div class="legend">
+          <div class="legend-item"><div class="swatch" style="background:#0a1a0a"></div>Nobody free</div>
+          <div class="legend-item"><div class="swatch" style="background:#00ee88"></div>All free</div>
+          <div class="legend-item">
+            <div class="swatch" style="background:rgba(0,0,200,.6);box-shadow:none;border:1px solid #808080"></div>
+            You are free
+          </div>
+          <div class="legend-item">
+            <div class="swatch" style="background:transparent;border:2px solid #ffff00;box-shadow:none"></div>
+            Best window
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--darker);margin-bottom:8px">
+          Click or drag to toggle your availability.
+          Green = more people free in that slot.
+          Yellow border = best window to hold the meeting.
+        </p>
+        <div class="grid-scroll" id="userGrid">
+          <div class="loading">Loading...</div>
+        </div>
+        <div class="save-bar">
+          <button class="btn" onclick="saveAvailability()">Save</button>
+          <div class="msg" id="saveMsg" style="margin:0;flex:1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this)closeAbout()">
+  <div class="modal">
+    <div class="modal-title">
+      <div style="display:flex;align-items:center;gap:6px">
+        <svg width="14" height="14"><use href="#i-cal"/></svg>
+        About ScheduleSync
+      </div>
+      <div style="display:flex;gap:2px">
+        <div class="win-ctrl" onclick="closeAbout()" style="cursor:pointer">X</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="about-banner">
+        <svg width="48" height="48" style="flex-shrink:0;image-rendering:pixelated"><use href="#i-grid"/></svg>
+        <div class="about-banner-text">
+          <h2>SCHEDULESYNC</h2>
+          <p>Version 1.0  |  Group Availability Tool</p>
+        </div>
+      </div>
+
+      <div class="about-sec">
+        <b>What it does</b><br>
+        ScheduleSync finds the time that works for everyone in a group.
+        Participants mark their weekly availability on a grid.
+        The heatmap shows, slot by slot, how many people are free.
+        The yellow-bordered windows show every time block where the most
+        participants can attend a meeting of the required duration simultaneously.
+      </div>
+
+      <div class="about-sec">
+        <b>How the algorithm works</b><br>
+        Each slot is colored by the exact percentage of participants free at that
+        moment. Windows are scored by counting how many participants are free for
+        every slot in the window. Only windows tied at the global best score are
+        highlighted  --  so the yellow border appears only where the most people
+        can truly meet, not just where some of them are free.
+      </div>
+
+      <div class="about-sec">
+        <b>How to use it</b><br>
+        Admin creates a schedule with a name, time range, slot interval, and
+        meeting duration. Participants visit the app, type the schedule name and
+        their own name, and mark their free slots by clicking or dragging.
+        Saving is per-participant. Anyone can return and update at any time.
+      </div>
+
+      <div class="marquee-wrap">
+        <span class="marquee-inner">
+          SCHEDULESYNC  *  GROUP AVAILABILITY  *  NO ACCOUNTS  *  NO ADS  *  OPEN DATA    *
+        </span>
+      </div>
+
+      <div class="about-credits">
+        <span class="credit-name">Developer Credits</span>
+        Coded and developed by <a href="mailto:mitali120501@gmail.com" style="color:var(--navy)">Aayat Mahnoor (Mitali)</a>.<br>
+      </div>
+
+      <div class="btn-row" style="margin-top:0;justify-content:flex-end">
+        <button class="btn" onclick="closeAbout()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /desktop -->
+
+<!-- ============================================================
+     SCRIPT
+     ============================================================ -->
+<script>
+const DAYS       = ['mon','tue','wed','thur','fri','sat','sun'];
+const DAY_LABELS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+const S = {
+  view:      'home',
+  history:   [],
+  isAdmin:   false,
+  schedules: [],
+  schedName: null,
+  userName:  null,
+  info:      null,
+  allUsers:  {},
+  myAvail:   null,
+  isDrag:    false,
+  dragVal:   null,
+};
+
+/* ---------------------------------------------------------------
+   API  --  Google Apps Script
+--------------------------------------------------------------- */
+function gs(method, args) {
+  return new Promise(function(resolve, reject) {
+    var call = google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(reject);
+
+    // Route each method with its positional arguments
+    if (method === 'adminLogin')       call.adminLogin(args.password);
+    else if (method === 'getSchedules') call.getSchedules();
+    else if (method === 'addSchedule')
+      call.addSchedule(args.name, args.interval, args.start, args.end, args.duration);
+    else if (method === 'getUserData')
+      call.getUserData(args.scheduleName, args.userName);
+    else if (method === 'saveUserData')
+      call.saveUserData(args.scheduleName, args.userName, args.days);
+    else if (method === 'getScheduleMatrix')
+      call.getScheduleMatrix(args.scheduleName);
+    else reject(new Error('Unknown method: ' + method));
+  });
+}
+
+/* ---------------------------------------------------------------
+   HELPERS
+--------------------------------------------------------------- */
+function toTime(m) {
+  const h  = Math.floor(m / 60), mn = m % 60;
+  const ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
+  return h12 + ':' + String(mn).padStart(2, '0') + ' ' + ap;
+}
+function slots()         { return Math.floor((S.info.end - S.info.start) / S.info.interval); }
+function pad(str, len)   { return String(str || '').padEnd(len, '0').slice(0, len); }
+
+function msg(id, text, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'msg on ' + (type || 'ok');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'msg'; }, 5000);
+}
+function setLoad(id) {
+  document.getElementById(id).innerHTML = '<div class="loading">Please wait...</div>';
+}
+
+/* ---------------------------------------------------------------
+   CLOCK
+--------------------------------------------------------------- */
+(function tick() {
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  setTimeout(tick, 10000);
+})();
+
+/* ---------------------------------------------------------------
+   NAVIGATION
+--------------------------------------------------------------- */
+function showView(name, push) {
+  if (push !== false && S.view !== name) S.history.push(S.view);
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  document.getElementById('view-' + name).classList.add('on');
+  S.view = name;
+
+  document.getElementById('backBtn').style.display = S.history.length ? 'inline-flex' : 'none';
+  document.getElementById('crumb').textContent = S.isAdmin ? '[Administrator]' : '';
+
+  const titles = {
+    home:           'ScheduleSync',
+    adminLogin:     'Login',
+    adminDashboard: 'Admin - Dashboard',
+    adminMatrix:    'Admin - ' + (S.schedName || 'Matrix'),
+    userGrid:       (S.schedName || '') + ' - ' + (S.userName || ''),
+  };
+  document.getElementById('taskbarApp').textContent = titles[name] || 'ScheduleSync';
+  window.scrollTo(0, 0);
+}
+function goBack() { if (S.history.length) showView(S.history.pop(), false); }
+
+/* ---------------------------------------------------------------
+   HOME
+--------------------------------------------------------------- */
+async function joinSchedule() {
+  const sn = document.getElementById('joinScheduleName').value.trim();
+  const un = document.getElementById('joinUserName').value.trim();
+  if (!sn || !un) { msg('joinMsg', 'Please fill in both fields.', 'err'); return; }
+
+  msg('joinMsg', 'Connecting...');
+  try {
+    const r = await gs('getUserData', { scheduleName: sn, userName: un });
+    if (!r.success) { msg('joinMsg', r.message, 'err'); return; }
+
+    S.schedName = sn; S.userName = un;
+    S.info      = r.scheduleInfo;
+    S.myAvail   = r.userData;
+
+    const mx   = await gs('getScheduleMatrix', { scheduleName: sn });
+    S.allUsers  = mx.success ? mx.users : {};
+
+    renderUserGrid();
+    showView('userGrid');
+  } catch (e) { msg('joinMsg', e.message || 'Connection failed.', 'err'); }
+}
+
+/* ---------------------------------------------------------------
+   ADMIN LOGIN
+--------------------------------------------------------------- */
+async function doAdminLogin() {
+  const pw = document.getElementById('adminPass').value;
+  try {
+    const ok = await gs('adminLogin', { password: pw });
+    if (ok) { S.isAdmin = true; loadDashboard(); showView('adminDashboard'); }
+    else    { msg('loginMsg', 'Incorrect password.', 'err'); }
+  } catch (e) { msg('loginMsg', e.message || 'Error.', 'err'); }
+}
+
+/* ---------------------------------------------------------------
+   DASHBOARD
+--------------------------------------------------------------- */
+async function loadDashboard() {
+  setLoad('scheduleList');
+  try {
+    S.schedules = await gs('getSchedules', {});
+    renderScheduleList();
+  } catch (e) {
+    document.getElementById('scheduleList').innerHTML =
+      '<div style="padding:8px;color:red">' + e.message + '</div>';
+  }
+}
+
+function renderScheduleList() {
+  const el = document.getElementById('scheduleList');
+  if (!S.schedules.length) {
+    el.innerHTML = '<div style="padding:8px;color:#808080">No schedules yet.</div>';
+    return;
+  }
+  el.innerHTML = S.schedules.map(s =>
+    '<div class="litem">' +
+      '<div style="flex:1">' +
+        '<div class="lname">' + s.name + '</div>' +
+        '<div class="lmeta">' +
+          s.interval + 'min slots  |  ' +
+          toTime(s.start) + ' - ' + toTime(s.end) + '  |  ' +
+          s.duration + 'min meeting' +
+        '</div>' +
+      '</div>' +
+      '<div class="lact">' +
+        '<button class="btn" onclick="viewAdminMatrix(\'' +
+          s.name.replace(/'/g, "\\'") + '\')">View</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+async function createSchedule() {
+  const name     = document.getElementById('newName').value.trim();
+  const interval = parseInt(document.getElementById('newInterval').value);
+  const duration = parseInt(document.getElementById('newDuration').value);
+  const start    = parseInt(document.getElementById('newStart').value);
+  const end      = parseInt(document.getElementById('newEnd').value);
+
+  if (!name || isNaN(interval) || isNaN(start) || isNaN(end) || isNaN(duration)) {
+    msg('createMsg', 'Please fill in all fields.', 'err'); return;
+  }
+  if (end <= start)          { msg('createMsg', 'End must be after start.', 'err'); return; }
+  if (duration > end - start) { msg('createMsg', 'Meeting longer than time range.', 'err'); return; }
+  if (interval <= 0)          { msg('createMsg', 'Interval must be greater than 0.', 'err'); return; }
+
+  try {
+    const r = await gs('addSchedule', { name, interval, start, end, duration });
+    if (r.success) {
+      msg('createMsg', 'Created. ' + r.slots + ' slots per day.');
+      ['newName','newInterval','newDuration','newStart','newEnd']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      loadDashboard();
+    } else { msg('createMsg', r.message, 'err'); }
+  } catch (e) { msg('createMsg', e.message || 'Error.', 'err'); }
+}
+
+/* ---------------------------------------------------------------
+   ADMIN MATRIX
+--------------------------------------------------------------- */
+async function viewAdminMatrix(name) {
+  S.schedName = name;
+  setLoad('adminGrid');
+  document.getElementById('bestBanner').className = 'status-panel';
+
+  try {
+    const r = await gs('getScheduleMatrix', { scheduleName: name });
+    if (!r.success) {
+      document.getElementById('adminGrid').innerHTML =
+        '<div style="padding:8px;color:red">' + r.message + '</div>';
+      return;
+    }
+    S.info     = r.scheduleInfo;
+    S.allUsers = r.users;
+
+    document.getElementById('matrixTitle').textContent = name;
+    document.getElementById('matrixInfoBar').innerHTML =
+      '<span class="ititle">' + name + '</span>' +
+      '<span class="ichip">' + r.scheduleInfo.interval + 'min slots</span>' +
+      '<span class="ichip">' + toTime(r.scheduleInfo.start) + ' - ' + toTime(r.scheduleInfo.end) + '</span>' +
+      '<span class="ichip">' + r.scheduleInfo.duration + 'min meeting</span>';
+
+    const users = Object.keys(r.users);
+    document.getElementById('respondentList').innerHTML = users.length
+      ? '<div class="user-tags">' + users.map(u => '<span class="utag">' + u + '</span>').join('') + '</div>'
+      : '<span style="color:#808080;font-size:12px">No responses yet.</span>';
+
+    renderHeatmapTable('adminGrid', false);
+    showView('adminMatrix');
+  } catch (e) {
+    document.getElementById('adminGrid').innerHTML =
+      '<div style="padding:8px;color:red">' + e.message + '</div>';
+  }
+}
+
+/* ---------------------------------------------------------------
+   USER GRID
+--------------------------------------------------------------- */
+function renderUserGrid() {
+  document.getElementById('userGridTitle').textContent = S.schedName;
+  document.getElementById('userInfoBar').innerHTML =
+    '<span class="ititle">' + S.schedName + '</span>' +
+    '<span class="ichip" style="background:#c0ffc0">Hi, ' + S.userName + '</span>' +
+    '<span class="ichip">' + S.info.interval + 'min slots</span>' +
+    '<span class="ichip">' + toTime(S.info.start) + ' - ' + toTime(S.info.end) + '</span>';
+  renderHeatmapTable('userGrid', true);
+}
+
+/* ---------------------------------------------------------------
+   HEATMAP CORE
+--------------------------------------------------------------- */
+function computeHeatmap(users) {
+  const sl      = slots();
+  const winSize = Math.max(1, Math.floor(S.info.duration / S.info.interval));
+  const uList   = Object.values(users);
+  const total   = uList.length;
+  const result  = {};
+
+  DAYS.forEach(day => {
+    // Per-slot individual availability fraction
+    const slotScore = new Float32Array(sl);
+    if (total > 0) {
+      for (let i = 0; i < sl; i++) {
+        let cnt = 0;
+        for (const u of uList) { if (pad(u[day], sl)[i] === '1') cnt++; }
+        slotScore[i] = cnt / total;
+      }
+    }
+
+    // Window scores: all users free for every slot in the window
+    const numWins  = Math.max(0, sl - winSize + 1);
+    const winScore = new Float32Array(numWins);
+    let   bestScore = 0;
+
+    for (let i = 0; i < numWins; i++) {
+      let count = 0;
+      if (total > 0) {
+        outer: for (const u of uList) {
+          const s = pad(u[day], sl);
+          for (let j = 0; j < winSize; j++) {
+            if (s[i + j] !== '1') continue outer;
+          }
+          count++;
+        }
+      }
+      winScore[i] = total > 0 ? count / total : 0;
+      if (winScore[i] > bestScore) bestScore = winScore[i];
+    }
+
+    // All windows tied at bestScore
+    const bestWins = [];
+    if (bestScore > 0) {
+      for (let i = 0; i < numWins; i++) {
+        if (Math.abs(winScore[i] - bestScore) < 1e-9) bestWins.push(i);
+      }
+    }
+
+    result[day] = { slotScore, winScore, bestScore, bestWins, winSize, total };
+  });
+
+  return result;
+}
+
+function scoreToColor(sc) {
+  if (sc <= 0)   return '#0a1a0a';
+  if (sc < 0.25) return 'hsl(145,72%,' + Math.round(8  + sc * 44) + '%)';
+  if (sc < 0.6)  return 'hsl(145,76%,' + Math.round(18 + sc * 30) + '%)';
+  return              'hsl(145,82%,' + Math.round(28 + sc * 22) + '%)';
+}
+
+// Bitmask: 1=top  2=bottom  4=left  8=right
+// Only marks windows whose score equals globalBest
+function buildBorderFlags(heat, globalBest) {
+  const sl    = slots();
+  const flags = {};
+  DAYS.forEach(day => {
+    flags[day] = new Uint8Array(sl);
+    if (globalBest <= 0) return;
+    const { winScore, winSize } = heat[day];
+    for (let ws = 0; ws < winScore.length; ws++) {
+      if (Math.abs(winScore[ws] - globalBest) > 1e-9) continue;
+      for (let k = ws; k < ws + winSize; k++) {
+        let f = 4 | 8;
+        if (k === ws)               f |= 1;
+        if (k === ws + winSize - 1) f |= 2;
+        flags[day][k] |= f;
+      }
+    }
+  });
+  return flags;
+}
+
+function borderStyle(f) {
+  if (!f) return '';
+  const A = '#ffff00', X = '1px solid transparent';
+  return 'border-top:'    + ((f & 1) ? '2px solid ' + A : X) + ';' +
+         'border-bottom:' + ((f & 2) ? '2px solid ' + A : X) + ';' +
+         'border-left:'   + ((f & 4) ? '2px solid ' + A : X) + ';' +
+         'border-right:'  + ((f & 8) ? '2px solid ' + A : X) + ';';
+}
+
+/* ---------------------------------------------------------------
+   RENDER TABLE
+--------------------------------------------------------------- */
+function renderHeatmapTable(wrapperId, interactive) {
+  const sl           = slots();
+  const usersForHeat = interactive
+    ? Object.assign({}, S.allUsers, { [S.userName]: S.myAvail })
+    : S.allUsers;
+
+  const heat       = computeHeatmap(usersForHeat);
+  const total      = Object.keys(usersForHeat).length;
+  let   globalBest = 0;
+  DAYS.forEach(d => { if (heat[d].bestScore > globalBest) globalBest = heat[d].bestScore; });
+  const bflags = buildBorderFlags(heat, globalBest);
+
+  // Best window banner
+  const bannerId = interactive ? 'userBestBanner' : 'bestBanner';
+  const banner   = document.getElementById(bannerId);
+  if (globalBest > 0 && total > 0) {
+    const winSize = heat[DAYS[0]].winSize;
+    const parts   = [];
+    DAYS.forEach((d, di) => {
+      if (Math.abs(heat[d].bestScore - globalBest) > 1e-9) return;
+      heat[d].bestWins.forEach(ws => {
+        parts.push(
+          DAY_LABELS[di] + ' ' +
+          toTime(S.info.start + ws * S.info.interval) + ' - ' +
+          toTime(S.info.start + (ws + winSize) * S.info.interval)
+        );
+      });
+    });
+    banner.textContent = 'BEST (' + Math.round(globalBest * 100) + '% free):  ' + parts.join('   |   ');
+    banner.className = 'status-panel on';
+  } else {
+    banner.className = 'status-panel';
+  }
+
+  const labelEvery = Math.max(1, Math.round(30 / S.info.interval));
+  let   out        = '<table class="sg"><thead><tr><th></th>' +
+    DAY_LABELS.map(d => '<th style="min-width:var(--cell-w)">' + d + '</th>').join('') +
+    '</tr></thead><tbody>';
+
+  for (let i = 0; i < sl; i++) {
+    out += '<tr>';
+    out += '<td class="tc">' +
+      (i % labelEvery === 0 ? toTime(S.info.start + i * S.info.interval) : '') +
+      '</td>';
+
+    DAYS.forEach((day, di) => {
+      const sc    = heat[day].slotScore[i] || 0;
+      const bf    = bflags[day][i];
+      const tip   = DAY_LABELS[di] + ' ' + toTime(S.info.start + i * S.info.interval) +
+                    ' - ' + Math.round(sc * 100) + '% available';
+
+      if (interactive) {
+        const on = pad(S.myAvail[day], sl)[i] === '1';
+        out += '<td class="cell' + (on ? ' u-on' : '') + '"' +
+          ' data-d="' + day + '" data-i="' + i + '"' +
+          ' style="background:' + scoreToColor(sc) + ';' + borderStyle(bf) + '"' +
+          ' title="' + tip + '"' +
+          ' onmousedown="cellDown(event,\'' + day + '\',' + i + ')"' +
+          ' onmouseover="cellOver(\'' + day + '\',' + i + ')"' +
+          ' onmouseup="dragEnd()"' +
+          ' ontouchstart="cellDown(event,\'' + day + '\',' + i + ')"' +
+          ' ontouchmove="touchOver(event)"' +
+          ' ontouchend="dragEnd()"' +
+          '><div class="overlay"></div></td>';
+      } else {
+        out += '<td class="cell"' +
+          ' style="background:' + scoreToColor(sc) + ';' + borderStyle(bf) + '"' +
+          ' title="' + tip + '"></td>';
+      }
+    });
+    out += '</tr>';
+  }
+
+  document.getElementById(wrapperId).innerHTML = out + '</tbody></table>';
+}
+
+/* ---------------------------------------------------------------
+   DRAG
+--------------------------------------------------------------- */
+document.addEventListener('mouseup',  dragEnd);
+document.addEventListener('touchend', dragEnd);
+
+function cellDown(e, day, idx) {
+  e.preventDefault();
+  S.isDrag  = true;
+  S.dragVal = pad(S.myAvail[day], slots())[idx] === '1' ? '0' : '1';
+  applyCell(day, idx);
+}
+function cellOver(day, idx) {
+  if (!S.isDrag) return;
+  if (pad(S.myAvail[day], slots())[idx] !== S.dragVal) applyCell(day, idx);
+}
+function touchOver(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  if (el && el.dataset.d) cellOver(el.dataset.d, parseInt(el.dataset.i));
+}
+function dragEnd() { S.isDrag = false; S.dragVal = null; }
+
+function applyCell(day, idx) {
+  const sl  = slots();
+  const arr = pad(S.myAvail[day], sl).split('');
+  arr[idx]  = S.dragVal;
+  S.myAvail[day] = arr.join('');
+
+  const cell = document.querySelector('[data-d="' + day + '"][data-i="' + idx + '"]');
+  if (cell) { S.dragVal === '1' ? cell.classList.add('u-on') : cell.classList.remove('u-on'); }
+
+  refreshColors();
+}
+
+function refreshColors() {
+  const sl           = slots();
+  const usersForHeat = Object.assign({}, S.allUsers, { [S.userName]: S.myAvail });
+  const heat         = computeHeatmap(usersForHeat);
+  let   globalBest   = 0;
+  DAYS.forEach(d => { if (heat[d].bestScore > globalBest) globalBest = heat[d].bestScore; });
+  const bflags = buildBorderFlags(heat, globalBest);
+
+  DAYS.forEach(day => {
+    for (let i = 0; i < sl; i++) {
+      const cell = document.querySelector('[data-d="' + day + '"][data-i="' + i + '"]');
+      if (!cell) continue;
+      cell.style.background = scoreToColor(heat[day].slotScore[i] || 0);
+      ['borderTop','borderBottom','borderLeft','borderRight'].forEach(p => cell.style[p] = '');
+      const f = bflags[day][i], A = '#ffff00';
+      if (f & 1) cell.style.borderTop    = '2px solid ' + A;
+      if (f & 2) cell.style.borderBottom = '2px solid ' + A;
+      if (f & 4) cell.style.borderLeft   = '2px solid ' + A;
+      if (f & 8) cell.style.borderRight  = '2px solid ' + A;
+    }
+  });
+
+  const total  = Object.keys(usersForHeat).length;
+  const banner = document.getElementById('userBestBanner');
+  if (globalBest > 0 && total > 0) {
+    const winSize = heat[DAYS[0]].winSize;
+    const parts   = [];
+    DAYS.forEach((d, di) => {
+      if (Math.abs(heat[d].bestScore - globalBest) > 1e-9) return;
+      heat[d].bestWins.forEach(ws => {
+        parts.push(
+          DAY_LABELS[di] + ' ' +
+          toTime(S.info.start + ws * S.info.interval) + ' - ' +
+          toTime(S.info.start + (ws + winSize) * S.info.interval)
+        );
+      });
+    });
+    banner.textContent = 'BEST (' + Math.round(globalBest * 100) + '% free):  ' + parts.join('   |   ');
+    banner.className = 'status-panel on';
+  }
+}
+
+/* ---------------------------------------------------------------
+   SAVE
+--------------------------------------------------------------- */
+async function saveAvailability() {
+  try {
+    const r = await gs('saveUserData', {
+      scheduleName: S.schedName,
+      userName:     S.userName,
+      days:         S.myAvail,
+    });
+    if (r.success) {
+      msg('saveMsg', 'Saved successfully.');
+      S.allUsers[S.userName] = Object.assign({}, S.myAvail);
+    } else { msg('saveMsg', r.message || 'Error saving.', 'err'); }
+  } catch (e) { msg('saveMsg', e.message || 'Error.', 'err'); }
+}
+
+/* ---------------------------------------------------------------
+   ABOUT DIALOG
+--------------------------------------------------------------- */
+function openAbout() {
+  document.getElementById('aboutModal').classList.add('on');
+}
+function closeAbout() {
+  document.getElementById('aboutModal').classList.remove('on');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAbout();
+});
+</script>
+</body>
+</html>
